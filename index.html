@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+<div class="auth-container">
+    <div class="login-container" id="login-container">
+        <h2>Login</h2>
+        <input type="text" id="login-username" placeholder="Username">
+        <input type="password" id="login-password" placeholder="Password">
+        <button id="login-button">Login</button>
+        <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+    </div>
+
+    <div class="register-container" id="register-container" style="display: none;">
+        <h2>Register</h2>
+        <input type="text" id="register-username" placeholder="Username">
+        <input type="password" id="register-password" placeholder="Password">
+        <button id="register-button">Register</button>
+        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+    </div>
+</div>
+
+<div class="chat-container" id="chat-container" style="display:none;">
+    <aside class="sidebar">
+        <div class="user-profile">
+            <h2 id="current-user-info"></h2>
+            <button id="logout-button">Logout</button>
+            <input type="text" id="room-name-input" placeholder="New room name">
+            <button id="create-room-button">Create Room</button>
+        </div>
+        <ul class="chat-list" id="chat-list"></ul>
+    </aside>
+    <main class="chat-main">
+        <header class="chat-header">
+            <h2 id="chat-title">ChatBox</h2>
+        </header>
+        <div class="message-area" id="message-area"></div>
+        <footer class="chat-footer">
+            <input type="text" id="message-input" placeholder="Type a message...">
+            <button id="send-button">Send</button>
+        </footer>
+    </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api-service.js"></script>
+<script src="js/websocket-service.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
